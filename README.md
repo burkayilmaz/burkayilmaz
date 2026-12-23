@@ -50,7 +50,7 @@ Kafka (KRaft) producer/consumer → validation → dead-letter queue with diagno
 
 ### Fun side project
 
-- [tavern-ledger](https://github.com/burkayilmaz/tavern-ledger) — **Tavern Ledger**: a data-driven text RPG in Python. 16 tavern events, deterministic combat, SQLite save slots with RNG persistence, Rich CLI and 57 tests.
+- [tavern-ledger](https://github.com/burkayilmaz/tavern-ledger) — **Tavern Ledger**: a data-driven text RPG in Python. 16 tavern events, status effects, deterministic combat, SQLite save slots with RNG persistence and schema migrations, Rich CLI and 74 tests.
 
 ## Currently
 
