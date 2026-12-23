@@ -48,6 +48,10 @@ Kafka (KRaft) producer/consumer → validation → dead-letter queue with diagno
 - [cost-web-scraper](https://github.com/burkayilmaz/cost-web-scraper) — **BarCost**: Node.js REST API + scraper for bar cost and cocktail pricing
 - [youtube-automation](https://github.com/burkayilmaz/youtube-automation) — Python automation pipeline for short-form video production
 
+### Fun side project
+
+- [tavern-ledger](https://github.com/burkayilmaz/tavern-ledger) — **Tavern Ledger**: a data-driven text RPG in Python. 16 tavern events, deterministic combat, SQLite save slots with RNG persistence, Rich CLI and 57 tests.
+
 ## Currently
 
 - Building production data pipelines at MKB Techs
