@@ -26,7 +26,7 @@
 
 Public API → dated raw JSON snapshots → transactional DuckDB loader → dbt staging/marts → daily Airflow DAG.
 
-- Idempotent per-date loads, atomic snapshot writes, retry/backoff extraction, payload validation with quarantine and SCD Type 2 price history via dbt snapshot
+- Idempotent per-date loads, atomic snapshot writes, retry/backoff extraction, fail-fast payload validation and SCD Type 2 price history via dbt snapshot
 - 6 dbt marts with 49 dbt tests and 60 pytest tests; Airflow + PostgreSQL metadata DB via Docker Compose, Streamlit dashboard, Slack/email failure alerts, optional S3 + BigQuery/Snowflake profile; GitHub Actions CI
 
 ### 2. [pyspark-fnb-analytics](https://github.com/burkayilmaz/pyspark-fnb-analytics)
