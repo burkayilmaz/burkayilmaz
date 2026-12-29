@@ -23,16 +23,16 @@
 
 Public API → dated raw JSON snapshots → transactional DuckDB loader → dbt staging/marts → daily Airflow DAG.
 
-- Idempotent per-date loads, atomic snapshot writes, retry/backoff extraction and payload validation with quarantine
-- 5 dbt marts, 40 dbt tests and 23 pytest tests; Airflow + PostgreSQL metadata DB via Docker Compose; GitHub Actions CI
+- Idempotent per-date loads, atomic snapshot writes, retry/backoff extraction, payload validation with quarantine and SCD Type 2 price history via dbt snapshot
+- 6 dbt marts with 49 dbt tests and 60 pytest tests; Airflow + PostgreSQL metadata DB via Docker Compose, Streamlit dashboard, Slack/email failure alerts, optional S3 + BigQuery/Snowflake profile; GitHub Actions CI
 
 ### 2. [pyspark-fnb-analytics](https://github.com/burkayilmaz/pyspark-fnb-analytics)
 **PySpark medallion lakehouse for multi-venue F&B analytics**
 
 CSV POS exports → bronze → silver (cleaned, deduplicated, quarantined, partitioned) → gold marts, with a deterministic 50k-order synthetic generator.
 
-- Window-function analytics: menu engineering (Star / Plowhorse / Puzzle / Dog), customer RFM, hourly demand, 7-day rolling revenue
-- 17 pytest tests including a full Spark integration test, Ruff and GitHub Actions CI
+- Window-function analytics: menu engineering (Star / Plowhorse / Puzzle / Dog), customer RFM, hourly demand, 7-day rolling revenue; optional Delta Lake tables with MERGE refresh and time travel
+- 23 pytest tests (17 core + 6 Delta Lake) including a full Spark integration test, Ruff and GitHub Actions CI
 
 ### 3. [kafka-fnb-streaming](https://github.com/burkayilmaz/kafka-fnb-streaming)
 **Event-driven POS streaming with Kafka, DLQ and an idempotent PostgreSQL sink**
@@ -41,7 +41,7 @@ Kafka (KRaft) producer/consumer → validation → dead-letter queue with diagno
 
 - At-least-once delivery + idempotent upserts (`event_id` / `order_id`) = effectively-once; manual offset commits after success
 - Graceful shutdown, audit tables (`ops.event_log`, `ops.dead_letters`), Decimal money validation
-- 29 unit tests + a real Kafka/PostgreSQL integration test covering DLQ and full-replay idempotency; Docker Compose and CI
+- 47 unit tests + 2 real Kafka/PostgreSQL integration tests covering DLQ, replay CLI and full-replay idempotency; Docker Compose and CI
 
 ### Also on my GitHub
 
